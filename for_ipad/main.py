@@ -6,6 +6,8 @@ sys.path.append(str(parent_dir))
 
 from engine import Engine, Vec, Color
 
+Path("data.fen").touch(exist_ok=True)
+
 with (
     open("input.txt", "r", encoding="utf-8") as input,
     open("data.fen", "r", encoding="utf-8") as data,
@@ -19,6 +21,8 @@ with (
         engine = Engine()
 
     legal = engine.get_all_legal_moves(engine.turn)
+
+    print([f"{x[0].from_}{x[0].to_}" for x in legal])
 
     from_ = Vec.from_str(uci_move[0:2])
     to_   = Vec.from_str(uci_move[2:4])
@@ -40,4 +44,5 @@ with (
     engine.update_turn(next)
 
 with open("data.fen", mode="w", encoding="utf-8") as f:
+    print(engine.to_fen())
     f.write(engine.to_fen())
