@@ -11,7 +11,7 @@ with (
     open("data.fen", "r", encoding="utf-8") as data,
 ):
     uci_move = input.read().strip()
-    game_data = data.read()
+    game_data = data.read().strip()
 
     if game_data != "":
         engine = Engine(game_data)

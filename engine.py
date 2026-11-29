@@ -439,3 +439,6 @@ class Engine:
                             legal_moves.append((move, next))
 
         return legal_moves
+
+# TODO: half_moveのカウントアップ条件に使うcapturedはEnpassantを考慮していないので正しくない
+# すぐに修正する
